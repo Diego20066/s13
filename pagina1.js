@@ -15,7 +15,17 @@ class Curso{
 }
 /*Debemos guardar cada dato en un arreglo*/
 
-let cursos =[]
+let cursos =[
+    new Curso("1001", "Tecnica de programación", "5"),
+    new Curso("1002", "Investigación", "3"),
+    new Curso("1003", "Algoritmo", "4"),
+    new Curso("1004", "Lenguaje", "3"),
+    new Curso("1005", "Bases de datos", "5")
+]
+//Muestra los cursos iniciales cuando la tabla ya existe
+document.addEventListener("DOMContentLoaded", ()=>{
+    cursos.forEach((curso,i)=> agregarCursosATabla(curso,i+1))
+})
 let cursoEnEdicion = null
 function guardarCurso(){
     if(cursoEnEdicion== null){ 
@@ -53,7 +63,7 @@ function agregarCursosATabla(curso, index){
     const tbody = document.getElementById("tabla-cursos")
    const fila = document.createElement("tr")
    fila.innerHTML = `
-        <td>${index + 5}</td>
+        <td>${index}</td>
              <td>${curso.codigo}</td>
             <td>${curso.nombre}</td>
             <td>${curso.creditos}</td>
@@ -82,6 +92,10 @@ function limpiarFormulario() {
 function eliminarCurso(indice) {
     if (confirm("¿Estás seguro de que deseas eliminar el registro?")) {
         cursos.splice(indice, 1);
+        /*Si se estaba editando, se cancela para no actualizar otra fila*/
+        limpiarFormulario();
+        cursoEnEdicion = null
+        document.querySelector(".btn-guardar").textContent = "Guardar"
 
         document.getElementById("tabla-cursos").innerHTML = "";
         cursos.forEach((curso, i) => {

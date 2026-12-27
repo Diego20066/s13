@@ -15,10 +15,7 @@ if(user === userInput && password === passwordInput){
 }else
 alert("Los datos ingresados no son correctos")
 }
-if(!userInput|| !passwordInput){
-    alert("Ingrese los datos solicitados")
-}
 function cerrarSesion(){
     localStorage.removeItem ("logueado")
-    window.location.href ="login.html"
+    window.location.href ="index.html"
 }
